@@ -178,6 +178,15 @@ NEON_COLORS = [
 ]
 RESET = "\033[0m"
 
+
+USERS = {
+    '@QuickFixKBPAWER': [(220, 10, 200), (255, 50, 230)],
+    '@NzakiCodes': [(180, 10, 220), (225, 80, 200)],
+    '@Aaode.08': [(20, 10, 220), (60, 80, 255)],
+    '@andrewmcclearn8297': [(220, 20, 10), (255, 80, 80)],
+    '@RedFalconVirtualAccountants': [(10, 220, 10), (80, 255, 50)],
+    '@ElLeonelGD': [(0, 220, 0), (0, 255, 0)],
+}
 def format_chat(user: str, text: str, shift: int = 0) -> str:
     # shift rotates both colors through the palette, used by the flash animation
     i = (sum(map(ord, user)) + shift) % len(NEON_COLORS)
@@ -185,6 +194,12 @@ def format_chat(user: str, text: str, shift: int = 0) -> str:
     # Message uses a different neon color than the username chip
     tr, tg, tb = NEON_COLORS[(i + 3) % len(NEON_COLORS)]
     # Black bold text on bright RGB backgrounds so both stay readable
+
+    if user in USERS:
+        color = USERS[user]
+        ur, ug, ub = color[0]
+        tr, tg, tb = color[1]
+
     return (
         f"\033[1;30;48;2;{ur};{ug};{ub}m {user} {RESET}"
         f"\033[1;30;48;2;{tr};{tg};{tb}m {text} {RESET}"
